@@ -1,0 +1,112 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://screens/score_screen.gd" id="1_score"]
+[ext_resource type="Script" path="res://nodes/soft_spot.gd" id="2_spot"]
+[ext_resource type="Script" path="res://nodes/art_sprite.gd" id="3_sprite"]
+[ext_resource type="Script" path="res://nodes/text_2d.gd" id="4_text"]
+[ext_resource type="Script" path="res://nodes/round_rect_2d.gd" id="5_rect"]
+
+[node name="ScoreScreen" type="Node2D"]
+script = ExtResource("1_score")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.960784, 0.937255, 0.890196, 1)
+
+[node name="Glow" type="Node2D" parent="."]
+position = Vector2(640, 360)
+scale = Vector2(1, 0.532258)
+script = ExtResource("2_spot")
+radius = 620.0
+color = Color(1, 1, 1, 0.7)
+
+[node name="Flash" type="ColorRect" parent="."]
+visible = false
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.768627, 0.321569, 0.494118, 0.35)
+
+[node name="KidLeft" type="Node2D" parent="."]
+position = Vector2(250, 612)
+scale = Vector2(1.35, 1.35)
+script = ExtResource("3_sprite")
+sprite = "kid_nita_react_safe"
+
+[node name="KidRight" type="Node2D" parent="."]
+position = Vector2(1030, 612)
+scale = Vector2(-1.35, 1.35)
+script = ExtResource("3_sprite")
+sprite = "kid_bo_idle_01"
+
+[node name="ScoreLabel" type="Node2D" parent="."]
+position = Vector2(640, 196)
+script = ExtResource("4_text")
+text = "SKOR"
+font_size = 40
+color = Color(0.419608, 0.372549, 0.317647, 1)
+
+[node name="OldScore" type="Node2D" parent="."]
+position = Vector2(640, 392)
+script = ExtResource("4_text")
+text = "0"
+font_size = 190
+color = Color(0.141176, 0.188235, 0.247059, 1)
+
+[node name="NewScore" type="Node2D" parent="."]
+visible = false
+position = Vector2(640, 330)
+
+[node name="Text" type="Node2D" parent="NewScore"]
+position = Vector2(0, 62)
+script = ExtResource("4_text")
+text = "1"
+font_size = 190
+color = Color(0.141176, 0.188235, 0.247059, 1)
+
+[node name="PlusOne" type="Node2D" parent="."]
+visible = false
+position = Vector2(800, 240)
+
+[node name="Pill" type="Node2D" parent="PlusOne"]
+position = Vector2(-48, -30)
+script = ExtResource("5_rect")
+size = Vector2(96, 60)
+radius = 30.0
+color = Color(0.180392, 0.490196, 0.419608, 1)
+
+[node name="Text" type="Node2D" parent="PlusOne"]
+position = Vector2(0, 14)
+script = ExtResource("4_text")
+text = "+1"
+font_size = 36
+color = Color(1, 0.980392, 0.941176, 1)
+
+[node name="Hearts" type="Node2D" parent="."]
+
+[node name="Heart0" type="Node2D" parent="Hearts"]
+position = Vector2(560, 486)
+scale = Vector2(0.96875, 0.96875)
+script = ExtResource("3_sprite")
+sprite = "heart_full"
+
+[node name="Heart1" type="Node2D" parent="Hearts"]
+position = Vector2(640, 486)
+scale = Vector2(0.96875, 0.96875)
+script = ExtResource("3_sprite")
+sprite = "heart_full"
+
+[node name="Heart2" type="Node2D" parent="Hearts"]
+position = Vector2(720, 486)
+scale = Vector2(0.96875, 0.96875)
+script = ExtResource("3_sprite")
+sprite = "heart_full"
+
+[node name="Message" type="Node2D" parent="."]
+position = Vector2(640, 600)
+script = ExtResource("4_text")
+text = "Siap?"
+font_size = 40
+color = Color(0.180392, 0.490196, 0.419608, 1)

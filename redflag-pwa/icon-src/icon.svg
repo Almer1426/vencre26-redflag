@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Ikon RedFlag, purpose "any": bendera dari logo game di atas latar krem layar judul.
+       Sudut membulat transparan, dipakai untuk favicon, desktop, dan splash. -->
+  <defs>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.55">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#F5EFE3"/>
+  <rect width="512" height="512" rx="112" fill="url(#glow)"/>
+  <g transform="translate(256 262) scale(2.2) translate(-60.25 26)">
+    <ellipse cx="19.5" cy="42" rx="30" ry="6" fill="#24303F" opacity="0.14"/>
+    <rect x="14" y="-86" width="11" height="128" rx="5" fill="#6B5F51"/>
+    <circle cx="19.5" cy="-90" r="10" fill="#EFC04B"/>
+    <path transform="translate(25 -82)" fill="#D9534A" d="M0.0 0.0 L7.2 0.3 L14.3 1.1 L21.5 1.7 L28.7 1.7 L35.8 0.8 L43.0 -1.1 L50.2 -3.2 L57.3 -4.6 L64.5 -4.7 L71.7 -2.9 L78.8 0.3 L86.0 4.1 L86.0 50.1 L78.8 47.3 L71.7 45.1 L64.5 44.3 L57.3 45.4 L50.2 47.8 L43.0 50.9 L35.8 53.8 L28.7 55.7 L21.5 56.7 L14.3 57.1 L7.2 57.3 L0.0 58.0Z"/>
+  </g>
+</svg>

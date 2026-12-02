@@ -1,0 +1,300 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://minigames/door/door_game.gd" id="1_game"]
+[ext_resource type="Script" path="res://nodes/art_sprite.gd" id="2_sprite"]
+[ext_resource type="Script" path="res://nodes/round_rect_2d.gd" id="3_rect"]
+[ext_resource type="Script" path="res://ui/float_hearts.gd" id="4_hearts"]
+[ext_resource type="Script" path="res://nodes/circle_2d.gd" id="5_circle"]
+[ext_resource type="Script" path="res://nodes/ring_2d.gd" id="6_ring"]
+[ext_resource type="Script" path="res://nodes/text_2d.gd" id="7_text"]
+
+[node name="DoorGame" type="Node2D"]
+script = ExtResource("1_game")
+number = 4
+title = "Pintu Rumah"
+accent = Color(0.180392, 0.490196, 0.419608, 1)
+verb = "PERIKSA!"
+hint = "Intip dulu lewat jendela. Buka hanya untuk orang yang kamu kenal."
+rule = "Buka pintu hanya untuk yang kamu kenal."
+duration = 7.0
+win_hold = 1.2
+
+[node name="Background" type="Node2D" parent="."]
+script = ExtResource("2_sprite")
+sprite = "bg_interior"
+
+[node name="Photos" type="Node2D" parent="."]
+
+[node name="Carer" type="Node2D" parent="Photos"]
+
+[node name="Portrait" type="Node2D" parent="Photos/Carer"]
+position = Vector2(108.9, 174.85)
+scale = Vector2(0.991667, 0.991667)
+script = ExtResource("2_sprite")
+sprite = "portrait_carer"
+
+[node name="Frame" type="Node2D" parent="Photos/Carer"]
+position = Vector2(80, 140)
+script = ExtResource("2_sprite")
+sprite = "frame_a"
+
+[node name="Highlight" type="Node2D" parent="Photos/Carer"]
+visible = false
+position = Vector2(74, 146)
+script = ExtResource("3_rect")
+size = Vector2(165, 158)
+radius = 14.0
+color = Color(0.180392, 0.490196, 0.419608, 1)
+outline_width = 8.0
+
+[node name="Badge" type="Node2D" parent="Photos/Carer"]
+visible = false
+position = Vector2(230, 162)
+script = ExtResource("2_sprite")
+sprite = "badge_ok"
+
+[node name="Teacher" type="Node2D" parent="Photos"]
+
+[node name="Portrait" type="Node2D" parent="Photos/Teacher"]
+position = Vector2(290.9, 174.85)
+scale = Vector2(0.991667, 0.991667)
+script = ExtResource("2_sprite")
+sprite = "portrait_teacher"
+
+[node name="Frame" type="Node2D" parent="Photos/Teacher"]
+position = Vector2(262, 140)
+script = ExtResource("2_sprite")
+sprite = "frame_b"
+
+[node name="Highlight" type="Node2D" parent="Photos/Teacher"]
+visible = false
+position = Vector2(256, 146)
+script = ExtResource("3_rect")
+size = Vector2(165, 158)
+radius = 14.0
+color = Color(0.180392, 0.490196, 0.419608, 1)
+outline_width = 8.0
+
+[node name="Badge" type="Node2D" parent="Photos/Teacher"]
+visible = false
+position = Vector2(412, 162)
+script = ExtResource("2_sprite")
+sprite = "badge_ok"
+
+[node name="Helper" type="Node2D" parent="Photos"]
+
+[node name="Portrait" type="Node2D" parent="Photos/Helper"]
+position = Vector2(312.9, 356.85)
+scale = Vector2(0.991667, 0.991667)
+script = ExtResource("2_sprite")
+sprite = "portrait_helper"
+
+[node name="Frame" type="Node2D" parent="Photos/Helper"]
+position = Vector2(284, 322)
+script = ExtResource("2_sprite")
+sprite = "frame_c"
+
+[node name="Highlight" type="Node2D" parent="Photos/Helper"]
+visible = false
+position = Vector2(278, 328)
+script = ExtResource("3_rect")
+size = Vector2(165, 158)
+radius = 14.0
+color = Color(0.180392, 0.490196, 0.419608, 1)
+outline_width = 8.0
+
+[node name="Badge" type="Node2D" parent="Photos/Helper"]
+visible = false
+position = Vector2(434, 344)
+script = ExtResource("2_sprite")
+sprite = "badge_ok"
+
+[node name="DoorClosed" type="Node2D" parent="."]
+position = Vector2(446, 38)
+script = ExtResource("2_sprite")
+sprite = "door_closed"
+
+[node name="Padlock" type="Node2D" parent="."]
+visible = false
+position = Vector2(776.77, 338.7)
+script = ExtResource("2_sprite")
+sprite = "padlock"
+
+[node name="DoorOpen" type="Node2D" parent="."]
+visible = false
+
+[node name="Background" type="Node2D" parent="DoorOpen"]
+position = Vector2(446, 38)
+script = ExtResource("2_sprite")
+sprite = "door_open_bg"
+
+[node name="Clip" type="Control" parent="DoorOpen"]
+clip_contents = true
+offset_left = 467.34
+offset_top = 55.46
+offset_right = 812.66
+offset_bottom = 608.36
+mouse_filter = 2
+
+[node name="Visitor" type="Node2D" parent="DoorOpen/Clip"]
+position = Vector2(222.66, 550.54)
+scale = Vector2(1.7, 1.7)
+script = ExtResource("2_sprite")
+sprite = "adult_carer"
+
+[node name="Frame" type="Node2D" parent="DoorOpen"]
+position = Vector2(446, 38)
+script = ExtResource("2_sprite")
+sprite = "door_open_frame"
+
+[node name="Hearts" type="Node2D" parent="DoorOpen"]
+position = Vector2(630, 260)
+script = ExtResource("4_hearts")
+delay = 0.15
+
+[node name="WindowClosed" type="Node2D" parent="."]
+position = Vector2(888, 148)
+script = ExtResource("2_sprite")
+sprite = "window_closed"
+
+[node name="WindowOpen" type="Node2D" parent="."]
+visible = false
+
+[node name="Background" type="Node2D" parent="WindowOpen"]
+position = Vector2(888, 148)
+script = ExtResource("2_sprite")
+sprite = "window_open_bg"
+
+[node name="Clip" type="Control" parent="WindowOpen"]
+clip_contents = true
+offset_left = 910.8
+offset_top = 170.8
+offset_right = 1169.2
+offset_bottom = 442.5
+mouse_filter = 2
+
+[node name="Visitor" type="Node2D" parent="WindowOpen/Clip"]
+position = Vector2(129.2, 349.2)
+scale = Vector2(1.45, 1.45)
+script = ExtResource("2_sprite")
+sprite = "adult_carer"
+
+[node name="Frame" type="Node2D" parent="WindowOpen"]
+position = Vector2(888, 148)
+script = ExtResource("2_sprite")
+sprite = "window_open_frame"
+
+[node name="Badge" type="Node2D" parent="WindowOpen"]
+visible = false
+position = Vector2(1172, 168)
+script = ExtResource("2_sprite")
+sprite = "badge_no"
+
+[node name="Buttons" type="Node2D" parent="."]
+
+[node name="Lock" type="Node2D" parent="Buttons"]
+position = Vector2(870, 622)
+
+[node name="Shadow" type="Node2D" parent="Buttons/Lock"]
+position = Vector2(3, 5)
+script = ExtResource("5_circle")
+radius = 54.0
+color = Color(0.141176, 0.188235, 0.247059, 0.2)
+
+[node name="Face" type="Node2D" parent="Buttons/Lock"]
+script = ExtResource("5_circle")
+radius = 54.0
+color = Color(1, 0.980392, 0.941176, 1)
+
+[node name="Icon" type="Node2D" parent="Buttons/Lock"]
+scale = Vector2(0.95, 0.95)
+script = ExtResource("2_sprite")
+sprite = "padlock"
+
+[node name="Label" type="Node2D" parent="Buttons/Lock"]
+position = Vector2(0, 84)
+script = ExtResource("7_text")
+text = "Kunci"
+font_size = 22
+color = Color(0.141176, 0.188235, 0.247059, 1)
+
+[node name="Peek" type="Node2D" parent="Buttons"]
+position = Vector2(1010, 622)
+
+[node name="Shadow" type="Node2D" parent="Buttons/Peek"]
+position = Vector2(3, 5)
+script = ExtResource("5_circle")
+radius = 54.0
+color = Color(0.141176, 0.188235, 0.247059, 0.2)
+
+[node name="Face" type="Node2D" parent="Buttons/Peek"]
+script = ExtResource("5_circle")
+radius = 54.0
+color = Color(1, 0.980392, 0.941176, 1)
+
+[node name="Ring" type="Node2D" parent="Buttons/Peek"]
+visible = false
+script = ExtResource("6_ring")
+radius = 60.0
+width = 5.0
+color = Color(0.937255, 0.752941, 0.294118, 0.9)
+
+[node name="Icon" type="Node2D" parent="Buttons/Peek"]
+script = ExtResource("2_sprite")
+sprite = "icon_window"
+
+[node name="Label" type="Node2D" parent="Buttons/Peek"]
+position = Vector2(0, 84)
+script = ExtResource("7_text")
+text = "Intip"
+font_size = 22
+color = Color(0.141176, 0.188235, 0.247059, 1)
+
+[node name="Open" type="Node2D" parent="Buttons"]
+position = Vector2(1150, 622)
+
+[node name="Shadow" type="Node2D" parent="Buttons/Open"]
+position = Vector2(3, 5)
+script = ExtResource("5_circle")
+radius = 54.0
+color = Color(0.141176, 0.188235, 0.247059, 0.2)
+
+[node name="Face" type="Node2D" parent="Buttons/Open"]
+script = ExtResource("5_circle")
+radius = 54.0
+color = Color(1, 0.980392, 0.941176, 1)
+
+[node name="Icon" type="Node2D" parent="Buttons/Open"]
+script = ExtResource("2_sprite")
+sprite = "icon_door"
+
+[node name="Label" type="Node2D" parent="Buttons/Open"]
+position = Vector2(0, 84)
+script = ExtResource("7_text")
+text = "Buka"
+font_size = 22
+color = Color(0.141176, 0.188235, 0.247059, 1)
+
+[node name="Knock0" type="Node2D" parent="."]
+visible = false
+position = Vector2(566, 118)
+rotation = -0.15708
+
+[node name="Text" type="Node2D" parent="Knock0"]
+position = Vector2(0, 22)
+script = ExtResource("7_text")
+text = "TOK!"
+font_size = 66
+color = Color(0.141176, 0.188235, 0.247059, 1)
+
+[node name="Knock1" type="Node2D" parent="."]
+visible = false
+position = Vector2(722, 146)
+rotation = 0.139626
+
+[node name="Text" type="Node2D" parent="Knock1"]
+position = Vector2(0, 22)
+script = ExtResource("7_text")
+text = "TOK!"
+font_size = 66
+color = Color(0.141176, 0.188235, 0.247059, 1)

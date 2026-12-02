@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 160" width="1280" height="160">
+<rect width="1280" height="160" fill="#C4B9A4"/>
+<rect width="1280" height="16" fill="#D8CDBA"/>
+<rect y="16" width="1280" height="5" fill="#ADA28C"/>
+<rect x="0" y="16" width="4" height="144" fill="#ADA28C"/><rect x="160" y="16" width="4" height="144" fill="#ADA28C"/><rect x="320" y="16" width="4" height="144" fill="#ADA28C"/><rect x="480" y="16" width="4" height="144" fill="#ADA28C"/><rect x="640" y="16" width="4" height="144" fill="#ADA28C"/><rect x="800" y="16" width="4" height="144" fill="#ADA28C"/><rect x="960" y="16" width="4" height="144" fill="#ADA28C"/><rect x="1120" y="16" width="4" height="144" fill="#ADA28C"/>
+<ellipse cx="240" cy="70" rx="7" ry="4" fill="#ADA28C" opacity=".45"/><ellipse cx="420" cy="118" rx="7" ry="4" fill="#ADA28C" opacity=".45"/><ellipse cx="690" cy="62" rx="7" ry="4" fill="#ADA28C" opacity=".45"/><ellipse cx="880" cy="126" rx="7" ry="4" fill="#ADA28C" opacity=".45"/><ellipse cx="1090" cy="84" rx="7" ry="4" fill="#ADA28C" opacity=".45"/><ellipse cx="560" cy="140" rx="7" ry="4" fill="#ADA28C" opacity=".45"/>
+</svg>

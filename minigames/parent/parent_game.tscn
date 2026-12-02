@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://minigames/parent/parent_game.gd" id="1_game"]
+[ext_resource type="Script" path="res://nodes/art_sprite.gd" id="2_sprite"]
+[ext_resource type="Script" path="res://nodes/circle_2d.gd" id="3_circle"]
+[ext_resource type="Script" path="res://nodes/ring_2d.gd" id="4_ring"]
+[ext_resource type="Script" path="res://ui/float_hearts.gd" id="5_hearts"]
+
+[node name="ParentGame" type="Node2D"]
+script = ExtResource("1_game")
+number = 1
+title = "Antar ke Orang Tua"
+accent = Color(0.909804, 0.533333, 0.227451, 1)
+verb = "SERET!"
+hint = "Bawa Nita ke orang tuanya. Jauhi orang asing!"
+rule = "Selalu dekat orang tua di tempat umum."
+duration = 7.0
+win_hold = 1.2
+
+[node name="Background" type="Node2D" parent="."]
+script = ExtResource("2_sprite")
+sprite = "bg_park"
+
+[node name="Goal" type="Node2D" parent="."]
+position = Vector2(1110, 559)
+scale = Vector2(1, 0.243243)
+
+[node name="Fill" type="Node2D" parent="Goal"]
+script = ExtResource("3_circle")
+radius = 74.0
+color = Color(0.180392, 0.490196, 0.419608, 0.16)
+
+[node name="Ring" type="Node2D" parent="Goal"]
+script = ExtResource("4_ring")
+radius = 74.0
+width = 5.13889
+color = Color(0.180392, 0.490196, 0.419608, 0.75)
+
+[node name="Actors" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Carer" type="Node2D" parent="Actors"]
+position = Vector2(1110, 555)
+
+[node name="Sprite" type="Node2D" parent="Actors/Carer"]
+scale = Vector2(1.05, 1.05)
+script = ExtResource("2_sprite")
+sprite = "adult_carer"
+
+[node name="Nita" type="Node2D" parent="Actors"]
+position = Vector2(150, 560)
+scale = Vector2(0.92, 0.92)
+script = ExtResource("2_sprite")
+sprite = "kid_nita_idle_00"
+
+[node name="Hearts" type="Node2D" parent="."]
+visible = false
+script = ExtResource("5_hearts")
+
+[node name="TargetRing" type="Node2D" parent="."]
+visible = false
+script = ExtResource("4_ring")
+radius = 16.0
+color = Color(1, 0.980392, 0.941176, 0.7)

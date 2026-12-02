@@ -1,0 +1,135 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://minigames/run_home/run_home_game.gd" id="1_game"]
+[ext_resource type="Script" path="res://nodes/art_sprite.gd" id="2_sprite"]
+[ext_resource type="Script" path="res://nodes/round_rect_2d.gd" id="3_rect"]
+[ext_resource type="Script" path="res://nodes/circle_2d.gd" id="4_circle"]
+[ext_resource type="Script" path="res://nodes/ring_2d.gd" id="5_ring"]
+[ext_resource type="Script" path="res://ui/float_hearts.gd" id="6_hearts"]
+
+[node name="RunHomeGame" type="Node2D"]
+script = ExtResource("1_game")
+number = 2
+title = "Lari ke Rumah"
+accent = Color(0.298039, 0.560784, 0.74902, 1)
+verb = "LOMPAT!"
+hint = "Ketuk untuk melompati orang asing. Polisi melindungimu!"
+rule = "Polisi bisa dimintai tolong."
+win_hold = 1.1
+
+[node name="Sky" type="Node2D" parent="."]
+script = ExtResource("2_sprite")
+sprite = "bg_sky"
+
+[node name="FarA" type="Node2D" parent="."]
+script = ExtResource("2_sprite")
+sprite = "bg_far"
+
+[node name="FarB" type="Node2D" parent="."]
+position = Vector2(1280, 0)
+script = ExtResource("2_sprite")
+sprite = "bg_far"
+
+[node name="NearA" type="Node2D" parent="."]
+script = ExtResource("2_sprite")
+sprite = "bg_near"
+
+[node name="NearB" type="Node2D" parent="."]
+position = Vector2(1280, 0)
+script = ExtResource("2_sprite")
+sprite = "bg_near"
+
+[node name="GroundA" type="Node2D" parent="."]
+position = Vector2(0, 560)
+script = ExtResource("2_sprite")
+sprite = "ground"
+
+[node name="GroundB" type="Node2D" parent="."]
+position = Vector2(1280, 560)
+script = ExtResource("2_sprite")
+sprite = "ground"
+
+[node name="House" type="Node2D" parent="."]
+visible = false
+position = Vector2(3730, 588)
+scale = Vector2(1.25, 1.25)
+script = ExtResource("2_sprite")
+sprite = "house"
+
+[node name="Obstacles" type="Node2D" parent="."]
+
+[node name="ShieldLines" type="Node2D" parent="."]
+visible = false
+
+[node name="Line0" type="Node2D" parent="ShieldLines"]
+position = Vector2(1400, 220)
+script = ExtResource("3_rect")
+size = Vector2(140, 6)
+radius = 3.0
+color = Color(1, 0.980392, 0.941176, 1)
+
+[node name="Line1" type="Node2D" parent="ShieldLines"]
+position = Vector2(1400, 272)
+script = ExtResource("3_rect")
+size = Vector2(170, 6)
+radius = 3.0
+color = Color(1, 0.980392, 0.941176, 1)
+
+[node name="Line2" type="Node2D" parent="ShieldLines"]
+position = Vector2(1400, 324)
+script = ExtResource("3_rect")
+size = Vector2(200, 6)
+radius = 3.0
+color = Color(1, 0.980392, 0.941176, 1)
+
+[node name="Line3" type="Node2D" parent="ShieldLines"]
+position = Vector2(1400, 376)
+script = ExtResource("3_rect")
+size = Vector2(140, 6)
+radius = 3.0
+color = Color(1, 0.980392, 0.941176, 1)
+
+[node name="Line4" type="Node2D" parent="ShieldLines"]
+position = Vector2(1400, 428)
+script = ExtResource("3_rect")
+size = Vector2(170, 6)
+radius = 3.0
+color = Color(1, 0.980392, 0.941176, 1)
+
+[node name="Line5" type="Node2D" parent="ShieldLines"]
+position = Vector2(1400, 480)
+script = ExtResource("3_rect")
+size = Vector2(200, 6)
+radius = 3.0
+color = Color(1, 0.980392, 0.941176, 1)
+
+[node name="Line6" type="Node2D" parent="ShieldLines"]
+position = Vector2(1400, 532)
+script = ExtResource("3_rect")
+size = Vector2(140, 6)
+radius = 3.0
+color = Color(1, 0.980392, 0.941176, 1)
+
+[node name="Bo" type="Node2D" parent="."]
+position = Vector2(300, 584)
+script = ExtResource("2_sprite")
+sprite = "kid_bo_idle_00"
+
+[node name="ShieldFill" type="Node2D" parent="."]
+visible = false
+script = ExtResource("4_circle")
+radius = 96.0
+color = Color(0.180392, 0.490196, 0.419608, 0.16)
+
+[node name="ShieldRing" type="Node2D" parent="."]
+visible = false
+script = ExtResource("5_ring")
+radius = 96.0
+width = 7.0
+color = Color(0.180392, 0.490196, 0.419608, 1)
+dash = Vector2(28, 16)
+
+[node name="Hearts" type="Node2D" parent="."]
+visible = false
+position = Vector2(270, 380)
+script = ExtResource("6_hearts")

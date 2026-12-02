@@ -1,0 +1,153 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://screens/speed_up.gd" id="1_speed"]
+[ext_resource type="Script" path="res://nodes/round_rect_2d.gd" id="2_rect"]
+[ext_resource type="Script" path="res://nodes/art_sprite.gd" id="3_sprite"]
+[ext_resource type="Script" path="res://nodes/text_2d.gd" id="4_text"]
+
+[node name="SpeedUp" type="Node2D"]
+script = ExtResource("1_speed")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.909804, 0.533333, 0.227451, 1)
+
+[node name="Lines" type="Node2D" parent="."]
+modulate = Color(1, 1, 1, 0.55)
+
+[node name="Line0" type="Node2D" parent="Lines"]
+position = Vector2(1500, 70)
+script = ExtResource("2_rect")
+size = Vector2(220, 10)
+radius = 5.0
+color = Color(1, 0.980392, 0.941176, 1)
+
+[node name="Line1" type="Node2D" parent="Lines"]
+position = Vector2(1500, 142)
+script = ExtResource("2_rect")
+size = Vector2(280, 10)
+radius = 5.0
+color = Color(1, 0.980392, 0.941176, 1)
+
+[node name="Line2" type="Node2D" parent="Lines"]
+position = Vector2(1500, 214)
+script = ExtResource("2_rect")
+size = Vector2(340, 10)
+radius = 5.0
+color = Color(1, 0.980392, 0.941176, 1)
+
+[node name="Line3" type="Node2D" parent="Lines"]
+position = Vector2(1500, 286)
+script = ExtResource("2_rect")
+size = Vector2(220, 10)
+radius = 5.0
+color = Color(1, 0.980392, 0.941176, 1)
+
+[node name="Line4" type="Node2D" parent="Lines"]
+position = Vector2(1500, 358)
+script = ExtResource("2_rect")
+size = Vector2(280, 10)
+radius = 5.0
+color = Color(1, 0.980392, 0.941176, 1)
+
+[node name="Line5" type="Node2D" parent="Lines"]
+position = Vector2(1500, 430)
+script = ExtResource("2_rect")
+size = Vector2(340, 10)
+radius = 5.0
+color = Color(1, 0.980392, 0.941176, 1)
+
+[node name="Line6" type="Node2D" parent="Lines"]
+position = Vector2(1500, 502)
+script = ExtResource("2_rect")
+size = Vector2(220, 10)
+radius = 5.0
+color = Color(1, 0.980392, 0.941176, 1)
+
+[node name="Line7" type="Node2D" parent="Lines"]
+position = Vector2(1500, 574)
+script = ExtResource("2_rect")
+size = Vector2(280, 10)
+radius = 5.0
+color = Color(1, 0.980392, 0.941176, 1)
+
+[node name="Line8" type="Node2D" parent="Lines"]
+position = Vector2(1500, 646)
+script = ExtResource("2_rect")
+size = Vector2(340, 10)
+radius = 5.0
+color = Color(1, 0.980392, 0.941176, 1)
+
+[node name="KidLeft" type="Node2D" parent="."]
+position = Vector2(210, 708)
+scale = Vector2(1.15, 1.15)
+script = ExtResource("3_sprite")
+sprite = "kid_nita_react_run"
+
+[node name="KidRight" type="Node2D" parent="."]
+position = Vector2(1070, 708)
+scale = Vector2(-1.15, 1.15)
+script = ExtResource("3_sprite")
+sprite = "kid_bo_react_run"
+
+[node name="Banner" type="Node2D" parent="."]
+position = Vector2(1400, 0)
+
+[node name="Pivot" type="Node2D" parent="Banner"]
+position = Vector2(640, 360)
+rotation = -0.0872665
+
+[node name="Fill" type="ColorRect" parent="Banner/Pivot"]
+offset_left = -740.0
+offset_top = -92.0
+offset_right = 740.0
+offset_bottom = 92.0
+mouse_filter = 2
+color = Color(0.937255, 0.752941, 0.294118, 1)
+
+[node name="StripeTop" type="ColorRect" parent="Banner/Pivot"]
+offset_left = -740.0
+offset_top = -92.0
+offset_right = 740.0
+offset_bottom = -80.0
+mouse_filter = 2
+color = Color(0.141176, 0.188235, 0.247059, 0.15)
+
+[node name="StripeBottom" type="ColorRect" parent="Banner/Pivot"]
+offset_left = -740.0
+offset_top = 80.0
+offset_right = 740.0
+offset_bottom = 92.0
+mouse_filter = 2
+color = Color(0.141176, 0.188235, 0.247059, 0.15)
+
+[node name="Title" type="Node2D" parent="Banner/Pivot"]
+
+[node name="Text" type="Node2D" parent="Banner/Pivot/Title"]
+position = Vector2(0, 40)
+script = ExtResource("4_text")
+text = "LEBIH CEPAT!"
+font_size = 118
+color = Color(0.141176, 0.188235, 0.247059, 1)
+
+[node name="BoltLeft" type="Node2D" parent="Banner/Pivot"]
+position = Vector2(-475, 2)
+scale = Vector2(2.4, 2.4)
+script = ExtResource("3_sprite")
+sprite = "bolt"
+
+[node name="BoltRight" type="Node2D" parent="Banner/Pivot"]
+position = Vector2(475, 2)
+scale = Vector2(2.4, 2.4)
+script = ExtResource("3_sprite")
+sprite = "bolt"
+
+[node name="SpeedText" type="Node2D" parent="."]
+position = Vector2(640, 560)
+script = ExtResource("4_text")
+text = "Kecepatan x1.15"
+font_size = 32
+weight = 500
+color = Color(1, 0.980392, 0.941176, 1)

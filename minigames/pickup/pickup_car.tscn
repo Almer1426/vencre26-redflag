@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://minigames/pickup/pickup_car.gd" id="1_car"]
+[ext_resource type="Script" path="res://nodes/art_sprite.gd" id="2_sprite"]
+[ext_resource type="Script" path="res://nodes/round_rect_2d.gd" id="3_rect"]
+
+[node name="PickupCar" type="Node2D"]
+script = ExtResource("1_car")
+
+[node name="Body" type="Node2D" parent="."]
+position = Vector2(1652, 710)
+scale = Vector2(0.95, 0.95)
+
+[node name="Back" type="Node2D" parent="Body"]
+script = ExtResource("2_sprite")
+sprite = "car_back"
+
+[node name="Driver" type="Node2D" parent="Body"]
+script = ExtResource("2_sprite")
+sprite = "driver_carer"
+
+[node name="Shell" type="Node2D" parent="Body"]
+script = ExtResource("2_sprite")
+sprite = "car_blue_0"
+
+[node name="Heart" type="Node2D" parent="Body"]
+visible = false
+script = ExtResource("2_sprite")
+sprite = "car_heart"
+
+[node name="Arm" type="Node2D" parent="Body"]
+visible = false
+script = ExtResource("2_sprite")
+sprite = "car_arm_0"
+
+[node name="Bubble" type="Node2D" parent="."]
+visible = false
+
+[node name="Shape" type="Polygon2D" parent="Bubble"]
+color = Color(1, 0.980392, 0.941176, 1)
+antialiased = true
+
+[node name="Sweet" type="Node2D" parent="Bubble"]
+position = Vector2(0, -12)
+scale = Vector2(1.15, 1.15)
+script = ExtResource("2_sprite")
+sprite = "sweet"
+
+[node name="Highlight" type="Node2D" parent="."]
+visible = false
+script = ExtResource("3_rect")
+size = Vector2(305, 152.5)
+radius = 28.0
+color = Color(0.180392, 0.490196, 0.419608, 1)
+outline_width = 7.0
+
+[node name="BadgeOk" type="Node2D" parent="."]
+visible = false
+script = ExtResource("2_sprite")
+sprite = "badge_ok"
+
+[node name="BadgeNo" type="Node2D" parent="."]
+visible = false
+script = ExtResource("2_sprite")
+sprite = "badge_no"

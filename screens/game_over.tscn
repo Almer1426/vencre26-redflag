@@ -1,0 +1,150 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://screens/game_over.gd" id="1_over"]
+[ext_resource type="Script" path="res://nodes/soft_spot.gd" id="2_spot"]
+[ext_resource type="Script" path="res://nodes/art_sprite.gd" id="3_sprite"]
+[ext_resource type="Script" path="res://nodes/vignette.gd" id="4_vignette"]
+[ext_resource type="Script" path="res://ui/hud.gd" id="5_hud"]
+[ext_resource type="Script" path="res://nodes/text_2d.gd" id="6_text"]
+[ext_resource type="Script" path="res://nodes/round_rect_2d.gd" id="7_rect"]
+[ext_resource type="Script" path="res://ui/pill_button.gd" id="8_button"]
+[ext_resource type="Script" path="res://ui/sound_toggle.gd" id="9_toggle"]
+
+[node name="GameOver" type="Node2D"]
+script = ExtResource("1_over")
+
+[node name="Intro" type="Node2D" parent="."]
+
+[node name="Background" type="ColorRect" parent="Intro"]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.070588, 0.082353, 0.109804, 1)
+
+[node name="Glow" type="Node2D" parent="Intro"]
+position = Vector2(640, 500)
+scale = Vector2(1, 0.714286)
+script = ExtResource("2_spot")
+radius = 560.0
+color = Color(0.290196, 0.133333, 0.188235, 0.85)
+
+[node name="Zoom" type="Node2D" parent="Intro"]
+position = Vector2(640, 617)
+
+[node name="Reach" type="Node2D" parent="Intro/Zoom"]
+position = Vector2(0, 73)
+scale = Vector2(2.35, 2.35)
+script = ExtResource("3_sprite")
+sprite = "reach_0"
+
+[node name="Vignette" type="Node2D" parent="Intro"]
+script = ExtResource("4_vignette")
+
+[node name="Hud" type="Node2D" parent="Intro"]
+script = ExtResource("5_hud")
+lives = 0
+
+[node name="Final" type="Node2D" parent="."]
+visible = false
+
+[node name="Background" type="ColorRect" parent="Final"]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.054902, 0.070588, 0.098039, 1)
+
+[node name="Texts" type="Node2D" parent="Final"]
+
+[node name="Question" type="Node2D" parent="Final/Texts"]
+position = Vector2(640, 118)
+script = ExtResource("6_text")
+text = "Seberapa lama kamu bisa bertahan?"
+font_size = 40
+color = Color(0.94902, 0.921569, 0.866667, 1)
+
+[node name="ScoreLabel" type="Node2D" parent="Final/Texts"]
+position = Vector2(640, 214)
+script = ExtResource("6_text")
+text = "SKOR"
+font_size = 32
+color = Color(0.611765, 0.556863, 0.486275, 1)
+
+[node name="Score" type="Node2D" parent="Final/Texts"]
+position = Vector2(640, 380)
+script = ExtResource("6_text")
+text = "0"
+font_size = 170
+color = Color(1, 0.980392, 0.941176, 1)
+
+[node name="Best" type="Node2D" parent="Final/Texts"]
+position = Vector2(640, 458)
+script = ExtResource("6_text")
+text = "Rekor: 0"
+font_size = 28
+weight = 500
+color = Color(0.611765, 0.556863, 0.486275, 1)
+
+[node name="NewBest" type="Node2D" parent="Final"]
+visible = false
+position = Vector2(640, 448)
+
+[node name="Pill" type="Node2D" parent="Final/NewBest"]
+position = Vector2(-110, -24)
+script = ExtResource("7_rect")
+size = Vector2(220, 48)
+radius = 24.0
+color = Color(0.937255, 0.752941, 0.294118, 1)
+
+[node name="Text" type="Node2D" parent="Final/NewBest"]
+position = Vector2(0, 10)
+script = ExtResource("6_text")
+text = "Rekor baru!"
+font_size = 26
+color = Color(0.141176, 0.188235, 0.247059, 1)
+
+[node name="Buttons" type="Node2D" parent="Final"]
+
+[node name="Again" type="Node2D" parent="Final/Buttons"]
+position = Vector2(640, 560)
+script = ExtResource("8_button")
+label = "Main lagi"
+size = Vector2(330, 92)
+
+[node name="Menu" type="Node2D" parent="Final/Buttons"]
+position = Vector2(640, 664)
+script = ExtResource("6_text")
+text = "Kembali ke menu"
+font_size = 24
+weight = 500
+color = Color(0.788235, 0.737255, 0.65098, 1)
+
+[node name="SoundToggle" type="Node2D" parent="Final"]
+position = Vector2(1216, 64)
+script = ExtResource("9_toggle")
+dark = true
+
+[node name="Kids" type="Node2D" parent="Final"]
+
+[node name="Nita" type="Node2D" parent="Final/Kids"]
+position = Vector2(130, 700)
+scale = Vector2(0.8, 0.8)
+script = ExtResource("3_sprite")
+sprite = "kid_nita_react_uhoh"
+
+[node name="Bo" type="Node2D" parent="Final/Kids"]
+position = Vector2(250, 700)
+scale = Vector2(0.8, 0.8)
+script = ExtResource("3_sprite")
+sprite = "kid_bo_react_uhoh"
+
+[node name="Tomas" type="Node2D" parent="Final/Kids"]
+position = Vector2(1030, 700)
+scale = Vector2(-0.8, 0.8)
+script = ExtResource("3_sprite")
+sprite = "kid_tomas_react_uhoh"
+
+[node name="Ade" type="Node2D" parent="Final/Kids"]
+position = Vector2(1150, 700)
+scale = Vector2(-0.8, 0.8)
+script = ExtResource("3_sprite")
+sprite = "kid_ade_react_uhoh"

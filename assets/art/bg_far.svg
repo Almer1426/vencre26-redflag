@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+<rect y="468" width="1280" height="104" fill="#7FB877"/>
+<path d="M60 470c90-54 190-62 300-34s220 30 340-6 250-44 380-6c60 18 120 24 160 22v24H60Z"
+      fill="#9CCB93" opacity=".85"/>
+<rect x="120" y="350" width="150" height="120" fill="#A9C6D6"/><path d="M106 350 195.0 299.6 284 350Z" fill="#7F93A6"/><rect x="147.0" y="386.0" width="30.0" height="26.4" fill="#FFFAF0"/><rect x="213.0" y="386.0" width="30.0" height="26.4" fill="#FFFAF0"/><rect x="180.0" y="429.2" width="30.0" height="40.800000000000004" fill="#7F93A6"/>
+<rect x="332.62" y="421.16" width="14.76" height="50.839999999999996" rx="4.1" fill="#8A5A33"/><circle cx="318.68" cy="416.24" r="24.599999999999998" fill="#3F8459"/><circle cx="362.14" cy="414.6" r="25.419999999999998" fill="#3F8459"/><circle cx="340" cy="394.92" r="32.8" fill="#4E9B6B"/>
+<rect x="430" y="330" width="170" height="140" fill="#C7B6C2"/><path d="M416 330 515.0 271.2 614 330Z" fill="#9A7E8E"/><rect x="460.6" y="372.0" width="34.0" height="30.8" fill="#FFFAF0"/><rect x="535.4" y="372.0" width="34.0" height="30.8" fill="#FFFAF0"/><rect x="498.0" y="422.4" width="34.0" height="47.6" fill="#9A7E8E"/>
+<rect x="660" y="360" width="140" height="110" fill="#BCCFB4"/><path d="M646 360 730.0 313.8 814 360Z" fill="#86A07F"/><rect x="685.2" y="393.0" width="28.0" height="24.2" fill="#FFFAF0"/><rect x="746.8" y="393.0" width="28.0" height="24.2" fill="#FFFAF0"/><rect x="716.0" y="432.6" width="28.0" height="37.400000000000006" fill="#86A07F"/>
+<rect x="851.9" y="416.2" width="16.2" height="55.800000000000004" rx="4.5" fill="#8A5A33"/><circle cx="836.6" cy="410.8" r="27.0" fill="#3F8459"/><circle cx="884.3" cy="409.0" r="27.900000000000002" fill="#3F8459"/><circle cx="860" cy="387.4" r="36.0" fill="#4E9B6B"/>
+<rect x="960" y="320" width="180" height="150" fill="#D2C2AC"/><path d="M946 320 1050.0 257.0 1154 320Z" fill="#A48B6E"/><rect x="992.4" y="365.0" width="36.0" height="33.0" fill="#FFFAF0"/><rect x="1071.6" y="365.0" width="36.0" height="33.0" fill="#FFFAF0"/><rect x="1032.0" y="419.0" width="36.0" height="51.00000000000001" fill="#A48B6E"/>
+<rect x="60" y="466" width="1160" height="10" fill="#7FB877" opacity=".5"/>
+</svg>

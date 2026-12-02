@@ -1,0 +1,9 @@
+# Godot 4
+.godot/
+/android/
+
+# Export output
+/build/
+
+# Correspondence & workspace inbox
+/correspondence/

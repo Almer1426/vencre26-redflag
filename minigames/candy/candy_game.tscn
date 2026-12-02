@@ -1,0 +1,139 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://minigames/candy/candy_game.gd" id="1_game"]
+[ext_resource type="Script" path="res://nodes/art_sprite.gd" id="2_sprite"]
+[ext_resource type="Script" path="res://nodes/ring_2d.gd" id="3_ring"]
+[ext_resource type="Script" path="res://nodes/text_2d.gd" id="4_text"]
+[ext_resource type="Script" path="res://nodes/circle_2d.gd" id="5_circle"]
+
+[node name="CandyGame" type="Node2D"]
+script = ExtResource("1_game")
+number = 5
+title = "Jangan Ambil Permen"
+accent = Color(0.85098, 0.32549, 0.290196, 1)
+verb = "JANGAN KETUK!"
+hint = "Orang asing menawarkan permen. Tahan, jangan ambil!"
+rule = "Jangan ambil apa pun dari orang asing."
+duration = 4.5
+win_hold = 1.1
+timeout_wins = true
+
+[node name="Normal" type="Node2D" parent="."]
+
+[node name="Background" type="Node2D" parent="Normal"]
+script = ExtResource("2_sprite")
+sprite = "bg_park"
+
+[node name="Offer" type="Node2D" parent="Normal"]
+position = Vector2(900, 640)
+scale = Vector2(1.45, 1.45)
+script = ExtResource("2_sprite")
+sprite = "offer_0"
+
+[node name="Lure" type="Node2D" parent="Normal"]
+
+[node name="Ring" type="Node2D" parent="Normal/Lure"]
+visible = false
+script = ExtResource("3_ring")
+radius = 60.0
+width = 9.0
+color = Color(1, 0.980392, 0.941176, 1)
+
+[node name="Sparkles" type="Node2D" parent="Normal/Lure"]
+
+[node name="Sparkle0" type="Node2D" parent="Normal/Lure/Sparkles"]
+position = Vector2(622.3, 385.7)
+scale = Vector2(0.55, 0.55)
+script = ExtResource("2_sprite")
+sprite = "sparkle"
+
+[node name="Sparkle1" type="Node2D" parent="Normal/Lure/Sparkles"]
+position = Vector2(805.3, 405.7)
+scale = Vector2(0.55, 0.55)
+script = ExtResource("2_sprite")
+sprite = "sparkle"
+
+[node name="Sparkle2" type="Node2D" parent="Normal/Lure/Sparkles"]
+position = Vector2(637.3, 515.7)
+scale = Vector2(0.55, 0.55)
+script = ExtResource("2_sprite")
+sprite = "sparkle"
+
+[node name="Sparkle3" type="Node2D" parent="Normal/Lure/Sparkles"]
+position = Vector2(807.3, 523.7)
+scale = Vector2(0.55, 0.55)
+script = ExtResource("2_sprite")
+sprite = "sparkle"
+
+[node name="Candy" type="Node2D" parent="Normal"]
+position = Vector2(717.3, 445.7)
+scale = Vector2(1.45, 1.45)
+script = ExtResource("2_sprite")
+sprite = "candy"
+
+[node name="Arm" type="Node2D" parent="Normal"]
+visible = false
+position = Vector2(520, 860)
+script = ExtResource("2_sprite")
+sprite = "player_arm"
+
+[node name="Flash" type="ColorRect" parent="Normal"]
+visible = false
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(1, 0.980392, 0.941176, 0)
+
+[node name="Warning" type="Node2D" parent="Normal"]
+visible = false
+position = Vector2(640, 150)
+
+[node name="Text" type="Node2D" parent="Normal/Warning"]
+position = Vector2(0, 12)
+script = ExtResource("4_text")
+text = "JANGAN KETUK!"
+font_size = 40
+color = Color(0.768627, 0.321569, 0.494118, 1)
+shadow = Color(1, 0.980392, 0.941176, 0.9)
+
+[node name="Van" type="Node2D" parent="."]
+visible = false
+
+[node name="Background" type="Node2D" parent="Van"]
+script = ExtResource("2_sprite")
+sprite = "bg_park"
+
+[node name="Dropped" type="Node2D" parent="Van"]
+position = Vector2(330, 600)
+scale = Vector2(1.15, 1.15)
+script = ExtResource("2_sprite")
+sprite = "candy_dropped"
+
+[node name="Smoke" type="Node2D" parent="Van"]
+visible = false
+
+[node name="Puff0" type="Node2D" parent="Van/Smoke"]
+script = ExtResource("5_circle")
+radius = 10.0
+color = Color(0.603922, 0.639216, 0.682353, 0.55)
+
+[node name="Puff1" type="Node2D" parent="Van/Smoke"]
+script = ExtResource("5_circle")
+radius = 10.0
+color = Color(0.603922, 0.639216, 0.682353, 0.55)
+
+[node name="Puff2" type="Node2D" parent="Van/Smoke"]
+script = ExtResource("5_circle")
+radius = 10.0
+color = Color(0.603922, 0.639216, 0.682353, 0.55)
+
+[node name="Puff3" type="Node2D" parent="Van/Smoke"]
+script = ExtResource("5_circle")
+radius = 10.0
+color = Color(0.603922, 0.639216, 0.682353, 0.55)
+
+[node name="Vehicle" type="Node2D" parent="Van"]
+position = Vector2(760, 600)
+scale = Vector2(1.1, 1.1)
+script = ExtResource("2_sprite")
+sprite = "van_open"
